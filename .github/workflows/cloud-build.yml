@@ -19,7 +19,7 @@ permissions:
   pull-requests: write
 
 env:
-  REGION: me-central2
+  REGION: me-central1
   SERVICE: gdg-cloud-riyadh-site
 
 jobs:

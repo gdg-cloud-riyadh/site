@@ -1,7 +1,7 @@
 # Runs on every push to main (started by .github/workflows/cloud-build.yml):
 # test again, build the image, and send all traffic to the new revision.
 substitutions:
-  _REGION: me-central2
+  _REGION: me-central1
   _REPO: site
   _SERVICE: gdg-cloud-riyadh-site
   _TAG: dev
