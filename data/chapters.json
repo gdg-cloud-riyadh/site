@@ -1,0 +1,149 @@
+{
+  "source": "gdg.community.dev public chapter data, 17 Dec 2026. Coordinates are city centres.",
+  "chapters": [
+    {
+      "name": "GDG on Campus Qassim University",
+      "city": "Buraidah",
+      "type": "campus",
+      "members": 1497,
+      "lat": 26.33,
+      "lng": 43.97
+    },
+    {
+      "name": "GDG on Campus Al Yamamah University",
+      "city": "Riyadh",
+      "type": "campus",
+      "members": 231,
+      "lat": 24.71,
+      "lng": 46.68
+    },
+    {
+      "name": "GDG on Campus King Abdulaziz University",
+      "city": "Jeddah",
+      "type": "campus",
+      "members": 827,
+      "lat": 21.49,
+      "lng": 39.19
+    },
+    {
+      "name": "GDG on Campus Princess Nourah bint Abdulrahman University",
+      "city": "Riyadh",
+      "type": "campus",
+      "members": 1426,
+      "lat": 24.71,
+      "lng": 46.68
+    },
+    {
+      "name": "GDG on Campus University of Business and Technology",
+      "city": "Jeddah",
+      "type": "campus",
+      "members": 230,
+      "lat": 21.49,
+      "lng": 39.19
+    },
+    {
+      "name": "GDG Cloud Saudi",
+      "city": "Riyadh",
+      "type": "city",
+      "members": 3161,
+      "lat": 24.71,
+      "lng": 46.68
+    },
+    {
+      "name": "GDG on Campus Taif University",
+      "city": "Taif",
+      "type": "campus",
+      "members": 540,
+      "lat": 21.27,
+      "lng": 40.42
+    },
+    {
+      "name": "GDG on Campus Imam Abdulrahman Bin Faisal University",
+      "city": "Dammam",
+      "type": "campus",
+      "members": 984,
+      "lat": 26.43,
+      "lng": 50.1
+    },
+    {
+      "name": "GDG on Campus Mustaqbal University",
+      "city": "Buraidah",
+      "type": "campus",
+      "members": 653,
+      "lat": 26.33,
+      "lng": 43.97
+    },
+    {
+      "name": "GDG on Campus University of Jeddah",
+      "city": "Jeddah",
+      "type": "campus",
+      "members": 467,
+      "lat": 21.49,
+      "lng": 39.19
+    },
+    {
+      "name": "GDG Jeddah",
+      "city": "Jeddah",
+      "type": "city",
+      "members": 363,
+      "lat": 21.49,
+      "lng": 39.19
+    },
+    {
+      "name": "GDG on Campus Shaqra University",
+      "city": "Shaqra",
+      "type": "campus",
+      "members": 296,
+      "lat": 25.25,
+      "lng": 45.25
+    },
+    {
+      "name": "GDG on Campus Al-Baha University",
+      "city": "Al Bahah",
+      "type": "campus",
+      "members": 73,
+      "lat": 20.01,
+      "lng": 41.47
+    },
+    {
+      "name": "GDG on Campus King Faisal University",
+      "city": "Al Hofuf",
+      "type": "campus",
+      "members": 43,
+      "lat": 25.38,
+      "lng": 49.59
+    },
+    {
+      "name": "GDG on Campus Shaqra University, Women Campus",
+      "city": "Shaqra",
+      "type": "campus",
+      "members": 52,
+      "lat": 25.25,
+      "lng": 45.25
+    },
+    {
+      "name": "GDG Cloud Riyadh",
+      "city": "Riyadh",
+      "type": "city",
+      "members": 151,
+      "lat": 24.71,
+      "lng": 46.68
+    },
+    {
+      "name": "GDG Al Khobar",
+      "city": "Al Khobar",
+      "type": "city",
+      "members": 140,
+      "lat": 26.22,
+      "lng": 50.2
+    },
+    {
+      "name": "GDG on Campus Taibah University",
+      "city": "Madinah",
+      "type": "campus",
+      "members": 93,
+      "lat": 24.47,
+      "lng": 39.61
+    }
+  ]
+}

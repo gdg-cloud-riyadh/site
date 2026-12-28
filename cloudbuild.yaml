@@ -1,0 +1,31 @@
+# Runs on every push to main: test again, build the image, deploy to Cloud Run.
+substitutions:
+  _REGION: me-central2
+  _REPO: site
+  _SERVICE: gdg-cloud-riyadh-site
+steps:
+  - id: test
+    name: node:24-slim
+    entrypoint: npm
+    args: ["test"]
+  - id: image
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:$SHORT_SHA", "."]
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args: ["push", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:$SHORT_SHA"]
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:$SHORT_SHA
+      - --region=${_REGION}
+      - --allow-unauthenticated
+      - --max-instances=2
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:$SHORT_SHA
+options:
+  logging: CLOUD_LOGGING_ONLY

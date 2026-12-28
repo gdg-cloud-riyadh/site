@@ -1,0 +1,47 @@
+[
+  {
+    "date": "2027-01-26",
+    "time": "8:00 PM Riyadh time",
+    "title": "Build what you watched: an MCP tool and an A2A agent on ADK 2.0",
+    "summary": "Build an agent with an MCP tool and an A2A agent on ADK 2.0, then deploy it to Cloud Run. Beginners finish with the agent running in Cloud Shell.",
+    "format": "Online",
+    "status": "published",
+    "url": "https://gdg.community.dev/gdg-cloud-riyadh/"
+  },
+  {
+    "date": "2027-02-02",
+    "time": "8:00 PM Riyadh time",
+    "title": "Forward deployed engineering on Google AI",
+    "summary": "One mock customer engagement, run live: scope it, build a Gemini agent with ADK, prove it with evals and deploy it to Cloud Run.",
+    "format": "Online",
+    "status": "draft",
+    "url": ""
+  },
+  {
+    "date": "2027-02-09",
+    "time": "10:00 PM Riyadh time",
+    "title": "Ramadan study group: Professional Agentic Architect",
+    "summary": "One exam domain a week through Ramadan. Session 1 is a Google Cloud primer with a map from AWS and Azure services.",
+    "format": "Online",
+    "status": "planned",
+    "url": ""
+  },
+  {
+    "date": "2027-03-23",
+    "time": "8:00 PM Riyadh time",
+    "title": "How I fixed it",
+    "summary": "Three 15-minute stories of real Google Cloud incidents and runaway bills: what broke and what changed.",
+    "format": "Online",
+    "status": "draft",
+    "url": ""
+  },
+  {
+    "date": "2027-04-27",
+    "time": "8:00 PM Riyadh time",
+    "title": "New models after Next '27: switch without breaking prod",
+    "summary": "Evals in CI, shadow and A/B tests with ADK, so a model switch doesn't break production. Opens with ten minutes on what launched.",
+    "format": "Online",
+    "status": "draft",
+    "url": ""
+  }
+]

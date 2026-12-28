@@ -1,0 +1,37 @@
+[
+  {
+    "title": "How I fixed it: a real incident on Google Cloud",
+    "level": "Any",
+    "length": "15 min",
+    "description": "What broke, how you found it, and what you changed so it doesn't happen again. Runaway bills count.",
+    "links": [{ "label": "Google Cloud incident management", "url": "https://cloud.google.com/architecture/framework/reliability" }]
+  },
+  {
+    "title": "Agents with inboxes: async messaging between agents",
+    "level": "Intermediate",
+    "length": "30 min",
+    "description": "Two agents that wait for mail instead of polling: a shared inbox, a Stop hook, and the failure where a message gets lost.",
+    "links": [{ "label": "Pub/Sub exactly-once delivery", "url": "https://cloud.google.com/pubsub/docs/exactly-once-delivery" }]
+  },
+  {
+    "title": "Arabic eval bench: ALLaM vs Gemini vs Gemma",
+    "level": "Intermediate",
+    "length": "30 min",
+    "description": "Run the same Saudi tasks (dialect, documents, government forms) through three models and compare the scores live.",
+    "links": [{ "label": "Evaluating agents with ADK (codelab)", "url": "https://codelabs.developers.google.com/adk-eval/instructions" }]
+  },
+  {
+    "title": "Coming from AWS or Azure: the Google Cloud map",
+    "level": "Beginner",
+    "length": "20 min",
+    "description": "The services you already know and their Google Cloud equivalents, with the differences that catch people out.",
+    "links": [{ "label": "Compare AWS and Azure services to Google Cloud", "url": "https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison" }]
+  },
+  {
+    "title": "Cost control for agent workloads",
+    "level": "Intermediate",
+    "length": "20 min",
+    "description": "Budgets, quotas and alerts for projects where agents call models in a loop.",
+    "links": [{ "label": "Create budgets and alerts", "url": "https://cloud.google.com/billing/docs/how-to/budgets" }]
+  }
+]

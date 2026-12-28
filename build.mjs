@@ -1,0 +1,58 @@
+// Build the site into dist/ (or the directory given as the first argument).
+import { mkdir, readFile, readdir, rm, writeFile, copyFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { layout } from "./src/layout.mjs";
+import { pages } from "./src/pages/index.mjs";
+
+const root = dirname(fileURLToPath(import.meta.url));
+
+export async function loadData() {
+  const read = async (name) => JSON.parse(await readFile(join(root, "data", name), "utf8"));
+  return {
+    site: await read("site.json"),
+    events2027: await read("events-2027.json"),
+    pastEvents: await read("past-events.json"),
+    talkBank: await read("talk-bank.json"),
+    chapters: (await read("chapters.json")).chapters,
+  };
+}
+
+/** Map a page path ("/", "/calendar/") to its output file. */
+export function outputFile(path) {
+  if (!path.startsWith("/") || !path.endsWith("/")) {
+    throw new Error(`Page paths must start and end with "/": ${path}`);
+  }
+  return join(path.slice(1), "index.html");
+}
+
+export async function build(outDir = join(root, "dist")) {
+  const data = await loadData();
+  const nav = pages.map((p) => ({ path: p.path, label: p.navLabel ?? p.title }));
+  await rm(outDir, { recursive: true, force: true });
+  await mkdir(outDir, { recursive: true });
+
+  for (const page of pages) {
+    const html = layout({
+      title: page.title,
+      path: page.path,
+      description: page.description,
+      body: page.render(data),
+      nav,
+      site: data.site,
+    });
+    const file = join(outDir, outputFile(page.path));
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, html);
+  }
+
+  for (const name of await readdir(join(root, "public"))) {
+    await copyFile(join(root, "public", name), join(outDir, name));
+  }
+  return { outDir, pages: pages.map((p) => p.path) };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { outDir, pages: built } = await build(process.argv[2]);
+  console.log(`Built ${built.length} page(s) into ${outDir}`);
+}

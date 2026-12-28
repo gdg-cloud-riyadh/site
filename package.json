@@ -1,0 +1,16 @@
+{
+  "name": "gdg-cloud-riyadh-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The GDG Cloud Riyadh chapter site. Static pages built from JSON data, served from Cloud Run.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "dev": "node build.mjs && node server.mjs",
+    "test": "node --test"
+  }
+}

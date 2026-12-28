@@ -1,0 +1,9 @@
+# Runs on every pull request. Make this check required in branch protection,
+# so a failing PR (from a person or an agent) cannot be merged.
+steps:
+  - id: test
+    name: node:24-slim
+    entrypoint: npm
+    args: ["test"]
+options:
+  logging: CLOUD_LOGGING_ONLY
