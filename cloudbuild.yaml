@@ -1,8 +1,10 @@
-# Runs on every push to main: test again, build the image, deploy to Cloud Run.
+# Runs on every push to main (started by .github/workflows/cloud-build.yml):
+# test again, build the image, and send all traffic to the new revision.
 substitutions:
   _REGION: me-central2
   _REPO: site
   _SERVICE: gdg-cloud-riyadh-site
+  _TAG: dev
 steps:
   - id: test
     name: node:24-slim
@@ -10,10 +12,10 @@ steps:
     args: ["test"]
   - id: image
     name: gcr.io/cloud-builders/docker
-    args: ["build", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:$SHORT_SHA", "."]
+    args: ["build", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:${_TAG}", "."]
   - id: push
     name: gcr.io/cloud-builders/docker
-    args: ["push", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:$SHORT_SHA"]
+    args: ["push", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:${_TAG}"]
   - id: deploy
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
     entrypoint: gcloud
@@ -21,11 +23,12 @@ steps:
       - run
       - deploy
       - ${_SERVICE}
-      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:$SHORT_SHA
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:${_TAG}
       - --region=${_REGION}
+      - --service-account=site-runtime@$PROJECT_ID.iam.gserviceaccount.com
       - --allow-unauthenticated
       - --max-instances=2
 images:
-  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:$SHORT_SHA
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:${_TAG}
 options:
   logging: CLOUD_LOGGING_ONLY

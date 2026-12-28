@@ -1,0 +1,56 @@
+# Hands every PR and every push to main to Cloud Build. GitHub signs in to Google Cloud
+# with Workload Identity Federation, so there are no keys stored in the repo.
+# Make the "cloud-build" check required on main in branch protection.
+name: cloud-build
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloud-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+env:
+  REGION: me-central2
+  SERVICE: gdg-cloud-riyadh-site
+
+jobs:
+  cloud-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Test and preview (pull request)
+        if: github.event_name == 'pull_request'
+        run: |
+          gcloud builds submit --config cloudbuild-pr.yaml \
+            --service-account="projects/${{ vars.GCP_PROJECT }}/serviceAccounts/site-builder@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com" \
+            --substitutions="_PR_NUMBER=${{ github.event.pull_request.number }},_TAG=pr-${{ github.event.pull_request.number }}-${GITHUB_SHA::7}"
+      - name: Comment the preview URL
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          host=$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)' | sed 's#https://##')
+          url="https://pr-${{ github.event.pull_request.number }}---${host}"
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment ${{ github.event.pull_request.number }} --repo "$GITHUB_REPOSITORY" \
+            --edit-last --create-if-none --body "Preview of this PR on Cloud Run: $url (updated for ${GITHUB_SHA::7})"
+      - name: Test and deploy (main)
+        if: github.event_name != 'pull_request'
+        run: |
+          gcloud builds submit --config cloudbuild.yaml \
+            --service-account="projects/${{ vars.GCP_PROJECT }}/serviceAccounts/site-builder@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com" \
+            --substitutions="_TAG=main-${GITHUB_SHA::7}"

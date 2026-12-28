@@ -26,7 +26,14 @@ export function outputFile(path) {
   return join(path.slice(1), "index.html");
 }
 
-export async function build(outDir = join(root, "dist")) {
+/** Prefix site-root links with a base path, for hosts that serve the site from a subfolder. */
+export function withBasePath(html, base) {
+  if (!base) return html;
+  const prefix = base.replace(/\/$/, "");
+  return html.replace(/(href|src|action)="\/(?!\/)/g, `$1="${prefix}/`);
+}
+
+export async function build(outDir = join(root, "dist"), { dev = false } = {}) {
   const data = await loadData();
   const nav = pages.map((p) => ({ path: p.path, label: p.navLabel ?? p.title }));
   await rm(outDir, { recursive: true, force: true });
@@ -40,10 +47,11 @@ export async function build(outDir = join(root, "dist")) {
       body: page.render(data),
       nav,
       site: data.site,
+      dev,
     });
     const file = join(outDir, outputFile(page.path));
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, html);
+    await writeFile(file, withBasePath(html, process.env.BASE_PATH ?? ""));
   }
 
   for (const name of await readdir(join(root, "public"))) {
@@ -53,6 +61,8 @@ export async function build(outDir = join(root, "dist")) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { outDir, pages: built } = await build(process.argv[2]);
+  const args = process.argv.slice(2);
+  const dir = args.find((a) => !a.startsWith("--"));
+  const { outDir, pages: built } = await build(dir, { dev: args.includes("--dev") });
   console.log(`Built ${built.length} page(s) into ${outDir}`);
 }

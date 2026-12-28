@@ -1,9 +1,35 @@
-# Runs on every pull request. Make this check required in branch protection,
-# so a failing PR (from a person or an agent) cannot be merged.
+# Runs on every pull request (started by .github/workflows/cloud-build.yml).
+# 1. Tests. If they fail, the build fails, the PR check goes red and the PR can't merge.
+# 2. A preview: the PR is deployed as a tagged Cloud Run revision that gets no traffic,
+#    at https://pr-<number>---<service-host>. Production is untouched until a merge.
+substitutions:
+  _REGION: me-central2
+  _REPO: site
+  _SERVICE: gdg-cloud-riyadh-site
+  _PR_NUMBER: "0"
+  _TAG: dev
 steps:
   - id: test
     name: node:24-slim
     entrypoint: npm
     args: ["test"]
+  - id: image
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:${_TAG}", "."]
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args: ["push", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:${_TAG}"]
+  - id: preview
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/site:${_TAG}
+      - --region=${_REGION}
+      - --service-account=site-runtime@$PROJECT_ID.iam.gserviceaccount.com
+      - --no-traffic
+      - --tag=pr-${_PR_NUMBER}
 options:
   logging: CLOUD_LOGGING_ONLY

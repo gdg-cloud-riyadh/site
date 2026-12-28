@@ -9,7 +9,7 @@ import { esc } from "./html.mjs";
  * @param {Array<{path:string,label:string}>} opts.nav  links for the site nav
  * @param {object} opts.site    data/site.json
  */
-export function layout({ title, path, body, nav, site, description }) {
+export function layout({ title, path, body, nav, site, description, dev = false }) {
   const links = nav
     .map((item) => {
       const current = item.path === path ? ' aria-current="page"' : "";
@@ -39,6 +39,7 @@ ${body}
   <p>${esc(site.name)} is an independent, volunteer-run Google Developer Group.
   Events are listed on <a href="${esc(site.chapterUrl)}">gdg.community.dev</a>.</p>
 </footer>
+${dev ? '<script>new EventSource("/__reload").onmessage = () => location.reload();</script>' : ""}
 </body>
 </html>
 `;

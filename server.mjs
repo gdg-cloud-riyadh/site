@@ -14,11 +14,12 @@ const TYPES = {
   ".ico": "image/x-icon",
 };
 
-export function createSiteServer(distDir) {
+export function createSiteServer(distDir, routes = {}) {
   const base = normalize(distDir) + sep;
   return createServer(async (req, res) => {
     try {
       const url = new URL(req.url, "http://localhost");
+      if (routes[url.pathname]) return routes[url.pathname](req, res);
       if (url.pathname === "/healthz") {
         res.writeHead(200, { "content-type": "text/plain" }).end("ok");
         return;
