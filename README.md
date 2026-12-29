@@ -25,6 +25,9 @@ The workflow reads three repo variables: `GCP_PROJECT`, `GCP_WIF_PROVIDER` and `
 
 ## Google Cloud setup
 
+Full setup, diagrams and teardown: [docs/cloud-run-setup.md](docs/cloud-run-setup.md).
+
+
 Region: Doha (`me-central1`). Dammam (`me-central2`) needs a request to Google sales before it opens to new projects. Service accounts:
 
 - `github-deployer`: what GitHub Actions signs in as. It can submit builds and read the service.
