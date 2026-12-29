@@ -55,6 +55,52 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .card h2 { margin-top: 0; font-size: 1.1rem; color: var(--blue); }
 .date { color: var(--muted); margin: 0; }
 
+.event-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+}
+
+.event-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.event-card h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.event-card p:last-child {
+  margin-bottom: 0;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.badge-draft {
+  border-color: var(--yellow);
+  color: var(--text);
+}
+
+.badge-planned {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   color: var(--muted);
