@@ -70,11 +70,19 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
   margin-bottom: 0.5rem;
 }
 
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
 .event-card h2 {
   margin: 0.25rem 0 0.5rem;
   font-size: 1.2rem;
 }
 
+.event-card h2:last-child,
 .event-card p:last-child {
   margin-bottom: 0;
 }
@@ -99,6 +107,15 @@ h1 { font-size: 2rem; margin: 0 0 1rem; }
 .badge-planned {
   border-color: var(--blue);
   color: var(--blue);
+}
+
+.event-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .site-footer {
